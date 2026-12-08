@@ -1,0 +1,29 @@
+.ds-text {
+  margin: 0;
+  font-family: var(--font-sans);
+}
+
+.ds-text--body {
+  font-size: var(--text-body-1);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--leading-normal);
+}
+
+.ds-text--body-sm {
+  font-size: var(--text-body-2);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--leading-normal);
+}
+
+.ds-text--title {
+  font-size: var(--text-title);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-tight);
+}
+
+.ds-text--default { color: var(--color-text); }
+.ds-text--secondary { color: var(--color-text-secondary); }
+/* 이미지/어두운 배경 위 전용(tokens.md revision 3). 밝은 단색 배경 위 사용 금지. */
+.ds-text--inverse { color: var(--color-text-inverse); }
+/* revision 4 (2026-12-08): 원본이 밑줄 친 문장 조각 전용. */
+.ds-text--underline { text-decoration: underline; }

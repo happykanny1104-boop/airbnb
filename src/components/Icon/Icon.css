@@ -1,0 +1,28 @@
+.ds-icon {
+  display: inline-block;
+  flex: none;
+}
+
+.ds-icon--sm {
+  width: calc(var(--spacing) * 3);
+  height: calc(var(--spacing) * 3);
+}
+
+.ds-icon--md {
+  width: calc(var(--spacing) * 4);
+  height: calc(var(--spacing) * 4);
+}
+
+.ds-icon--lg {
+  width: calc(var(--spacing) * 5);
+  height: calc(var(--spacing) * 5);
+}
+
+.ds-icon--inherit { color: inherit; }
+.ds-icon--default { color: var(--color-text); }
+.ds-icon--secondary { color: var(--color-text-secondary); }
+
+/* revision 7 (2026-12-08): wide glyph(choose 26×12)은 높이는 size, 폭은 viewBox 비율. */
+.ds-icon--wide {
+  width: auto;
+}

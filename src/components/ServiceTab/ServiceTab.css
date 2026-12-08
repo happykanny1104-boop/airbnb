@@ -1,0 +1,121 @@
+/* ServiceTab — Figma "Service tab" 418:3150, 세 Status 변형 전부, 60x93.
+ * Default 418:3148 · Hover 418:3147 · Selected 418:3149.
+ * 토큰(var(--…))만 참조한다 (G10, G13). 리터럴 색·CSS 이름 색·color-mix 는 규칙에도 주석에도 없다.
+ * pink 계열 세 색은 학생이 Figma 변수로 선언해 import 가 primitive 로 추가한 값이고, 역할이 없는
+ * 색은 primitive 로 그대로 쓴다(ds:figma 출력 "Your approved roles stay", token-plan.mjs).
+ * 근거: docs/plans/components/ServiceTab.md §5·§6 (승인된 revision 2).
+ */
+.ds-service-tab {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--spacing) * 3);
+  flex: none;
+  box-sizing: border-box;
+  width: calc(var(--spacing) * 15);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* Figma "Icon item" 418:3133 — 62x62, padding 6, radius 12, --color-surface.
+ * 타일이 루트(60) 보다 2px 넓어 양쪽으로 1px 씩 넘는 것도 원본 그대로다.
+ */
+.ds-service-tab__tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  box-sizing: border-box;
+  width: calc(var(--spacing) * 15.5);
+  height: calc(var(--spacing) * 15.5);
+  padding: calc(var(--spacing) * 1.5);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+/* Figma "Hover" 418:3147 — Default 와 다른 값은 타일 배경 하나다(418:3144).
+ * Status=Hover 는 이벤트라 R02 대로 pseudo-class 다. disabled 는 반응을 약속하지 않는다.
+ */
+.ds-service-tab:hover:not(:disabled) .ds-service-tab__tile {
+  background: var(--color-pink-surface);
+}
+
+/* Figma "Service Icon" 418:3134 — 48x48. Selected 의 테두리가 이 박스 안으로 그려지므로
+ * border-box 여야 바깥 48x48 이 유지되고 내용 영역이 45x45 가 된다(원본의 inset-0 과 같다).
+ */
+.ds-service-tab__icon {
+  display: inline-flex;
+  flex: none;
+  box-sizing: border-box;
+  width: calc(var(--spacing) * 12);
+  height: calc(var(--spacing) * 12);
+}
+
+.ds-service-tab__icon > svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Figma "Selected" 418:3149 — Service Icon(418:3129) 에 1.5px 테두리와 radius 6,
+ * 그 안쪽에 alpha 0.2 pink 채움. 원본은 채움을 inset-0 레이어에 두어 테두리 아래로 깔지
+ * 않으므로 background-clip 을 padding box 로 맞춘다. 채움은 artwork 뒤다(원본 DOM 순서).
+ * 테두리 두께와 radius 6 에는 layout 토큰이 없어 calc 로만 만들고 리터럴은 쓰지 않는다.
+ */
+.ds-service-tab--selected .ds-service-tab__icon {
+  border: calc(var(--border-width-thin) * 1.5) solid var(--color-pink-accent);
+  border-radius: calc(var(--spacing) * 1.5);
+  background: var(--color-pink-highlight);
+  background-clip: padding-box;
+}
+
+/* 원본은 artwork 를 overflow-hidden + radius 6 레이어로 자른다. radius 를 SVG 자체에 주면
+ * 45x45 내용 상자에 정확히 radius 6 으로 잘려 원본 레이어와 같다. 학생 geometry 는 그대로다.
+ */
+.ds-service-tab--selected .ds-service-tab__icon > svg {
+  overflow: hidden;
+  border-radius: calc(var(--spacing) * 1.5);
+}
+
+/* Figma 418:3136 — Body Copy/16pt Regular, --color-on-primary, 가운데, nowrap, line-height normal.
+ * line-height 는 원본이 normal 이다. --leading-normal(1.5) 은 Figma 가 잰 부품 높이를 깨므로 쓰지 않는다.
+ */
+.ds-service-tab__label {
+  flex: none;
+  font-family: var(--font-type-body-copy-16pt-regular);
+  font-size: var(--text-type-body-copy-16pt-regular);
+  font-weight: var(--font-weight-type-body-copy-16pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-16pt-regular);
+  line-height: normal;
+  text-align: center;
+  white-space: nowrap;
+  word-break: break-word;
+  color: var(--color-on-primary);
+}
+
+/* Figma 418:3135 — Selected 라벨은 Body Copy/16pt Semibold. weight 토큰이 590 이라 원본
+ * font-[590] 과 같다. --font-weight-bold(700) 이나 --font-weight-medium(500) 으로 대체하지 않는다.
+ * 색은 Default 와 같은 --color-on-primary 다.
+ */
+.ds-service-tab--selected .ds-service-tab__label {
+  font-family: var(--font-type-body-copy-16pt-semibold);
+  font-size: var(--text-type-body-copy-16pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-16pt-semibold);
+  letter-spacing: var(--tracking-type-body-copy-16pt-semibold);
+}
+
+/* Figma 에 이 부품의 Focus 변형은 없다. 실제 버튼이라 링이 필요하고, 학생이 범위를 정했다(Q-08)
+ * 그리고 revision 2 에서 흰색 유지를 다시 정했다(Q-11): 부품 전체(타일 + 라벨)를 감싸는 2px 링.
+ * 뒤에 오는 어두운 배경 때문에 --color-focus-ring 은 쓸 수 없고, pink 도 쓰지 않는다.
+ * outline 이라 포커스 시 박스 크기가 바뀌지 않는다 (IconButton.css 와 같은 방식).
+ */
+.ds-service-tab:focus-visible {
+  outline: var(--border-width-thick) solid var(--color-on-primary);
+  outline-offset: var(--border-width-thick);
+}
+
+/* Figma 에 Disabled 변형이 없어 색·투명도는 만들지 않는다. 커서만 키트의 다른 클릭 부품과 같다. */
+.ds-service-tab:disabled {
+  cursor: not-allowed;
+}

@@ -1,0 +1,86 @@
+.page-Home {
+  display: flex;
+  flex-direction: column;
+}
+.page-Home__header {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  column-gap: calc(var(--spacing) * 6);
+  align-items: center;
+  padding: 0 calc(var(--spacing) * 20);
+}
+.page-Home__hero-photo {
+  width: 100%;
+}
+.page-Home__hero {
+  padding: 0 calc(var(--spacing) * 20);
+  margin: calc(var(--spacing) * -65) 0 0;
+}
+.page-Home__hero-tabs {
+  display: flex;
+  gap: calc(var(--spacing) * 20);
+  padding: 0 calc(var(--spacing) * 20);
+  margin: calc(var(--spacing) * 3) 0 0;
+}
+.page-Home__search {
+  padding: 0 calc(var(--spacing) * 20);
+}
+.page-Home__reservations {
+  display: grid;
+  grid-template-columns: repeat(4, calc(var(--spacing) * 90));
+  column-gap: calc(var(--spacing) * 6);
+  overflow: auto;
+  padding: 0 calc(var(--spacing) * 20);
+  margin: calc(var(--spacing) * 31) 0 0;
+}
+.page-Home__seoul-head {
+  padding: 0 calc(var(--spacing) * 20);
+  margin: calc(var(--spacing) * 20) 0 0;
+}
+.page-Home__seoul-chips {
+  display: flex;
+  gap: calc(var(--spacing) * 5);
+  padding: 0 calc(var(--spacing) * 20);
+  margin: calc(var(--spacing) * 7) 0 0;
+}
+.page-Home__seoul-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  column-gap: calc(var(--spacing) * 6);
+  row-gap: calc(var(--spacing) * 10);
+  padding: 0 calc(var(--spacing) * 20);
+  margin: calc(var(--spacing) * 5) 0 0;
+}
+.page-Home__inspiration {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 6);
+  padding: 0 calc(var(--spacing) * 12);
+  margin: calc(var(--spacing) * 20) 0 0;
+}
+.page-Home__inspiration-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: repeat(3, auto);
+  column-gap: calc(var(--spacing) * 2);
+  row-gap: calc(var(--spacing) * 6);
+  padding: 0 calc(var(--spacing) * 12);
+}
+.page-Home__footer {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(14, auto);
+  grid-auto-flow: column;
+  column-gap: calc(var(--spacing) * 4);
+  row-gap: calc(var(--spacing) * 3);
+  padding: 0 calc(var(--spacing) * 12);
+  margin: calc(var(--spacing) * 20) 0 0;
+}
+.page-Home__footer-bottom {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto auto auto auto;
+  column-gap: calc(var(--spacing) * 6);
+  align-items: center;
+  padding: 0 calc(var(--spacing) * 12);
+  margin: calc(var(--spacing) * 6) 0 0;
+}
